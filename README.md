@@ -9,7 +9,7 @@ Gon adds `!T` type modifiers so you can express non-nil contracts at **vet time*
 ## Install Gon
 
 ```bash
-go install github.com/daniel-juvito/gon/cmd/gon@v1.26.0
+go install github.com/daniel-juvito/gon/cmd/gon@v1.28.0
 ```
 
 ## Examples
@@ -27,7 +27,7 @@ go install github.com/daniel-juvito/gon/cmd/gon@v1.26.0
 | [`interface-contracts/`](interface-contracts/) | **v1.4** | `!I` is interface-value non-nil only; typed-nil ok, ordinary `I` rejected, embedding does not propagate |
 | [`ecosystem-contracts/`](ecosystem-contracts/) | **v1.5** | external `.gna` `types:` field contracts across the package boundary (construction / mutation / use); interface results; `.gna` validation (GN003 / GW004) |
 | [`type-coverage/`](type-coverage/) | **v1.6** | `!` on slice / map / chan / func / named / alias means the reference value is non-nil; bare `var x !S` needs an initializer (GN002); `x.(!T)` → GN001; `!` on a non-nilable kind → GN003 |
-| [`element-contracts/`](element-contracts/) | **v1.7** | element `!` (`[]!*T`, `[N]!*T`, `map[K]!*V`, `[]!I`) checked at the composite-literal site: nil element → GN001, fixed-array zero-fill → GN002, `!` on chan element / map key / non-nilable kind → GN003; construction-time only |
+| [`element-contracts/`](element-contracts/) | **v1.7**, **v1.28** | element `!` (`[]!*T`, `[N]!*T`, `map[K]!*V`, `[]!I`) checked at the composite-literal site: nil element → GN001, fixed-array zero-fill → GN002, `!` on chan element / map key / non-nilable kind → GN003; since **v1.28** a later write through the container's own type is checked too (`s[i] = nil`, `append(s, nil)` → GN001) |
 | [`generics/`](generics/) | **v1.8** | contracts attach to declaration positions and survive instantiation: `Box[T]{}` → GN002/GN001, `NN[T]()` result is a non-nil source (GW001), `!X` needs a nilable constraint (GN003), `!` in a type argument → GN003 |
 | [`generic-gna/`](generic-gna/) | **v1.9** | `.gna` contracts on generic symbols: explicit instantiation resolves like inference, a `!` flag over a nilable type parameter is valid, field contracts survive `pkg.T[K, V]{}`, and an invalid flag (`"!string"`) is GN003 with only that flag dropped |
 | [`package-check/`](package-check/) | **v1.10** | package mode: `gon check <dir>` / `./...` checks a directory's `.gon` files as one package, so a contract declared in one file (`!` parameter, field, result) is enforced in the others; a sibling plain `.go` is loaded as is; `*_test.gon` is skipped; one `--json` document; a single-file check of the same file cannot see the other files |

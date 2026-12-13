@@ -16,7 +16,7 @@ construction        | construction.gon         | 1 | GN002=4
 interface-contracts | interface.gon            | 1 | GN001=6 GW001=1
 ecosystem-contracts | demo.gon                 | 1 | GN001=3 GN002=8 GW001=3
 type-coverage       | type-coverage.gon        | 1 | GN001=3 GN002=5 GN003=1 GW001=3
-element-contracts   | element-contracts.gon    | 1 | GN001=6 GN002=3 GN003=3
+element-contracts   | element-contracts.gon    | 1 | GN001=8 GN002=3 GN003=3
 generics            | generics.gon             | 1 | GN001=2 GN002=2 GN003=2 GW001=1
 generic-gna         | demo.gon                 | 1 | GN001=3 GN002=2 GN003=1 GW001=2
 cli                 | demo.gon                 | 0 |

@@ -4,15 +4,17 @@ Gon **v1.7** (M2b): `!` in **element / value position** — `[]!*T`, `[N]!*T`,
 `map[K]!*V`, `[]!I` — is a **construction-time** obligation. Every explicitly
 written element of a composite literal, and every zero-filled index of a fixed
 array, must be non-nil **at the construction site**. It is *not* a lifetime
-invariant of the container: `s[i] = nil`, `append`, and map assignment after
-construction are ordinary Go and are not tracked.
+invariant of the container. Since **v1.28** (element writes) a later write into
+the container through its own type is checked too: `s[i] = nil`, `m[k] = nil`
+and `append(s, nil)` are GN001.
 
 ```bash
 gon check element-contracts.gon
 # element-contracts.gon:21:…: error GN001: cannot use nil as non-nil element *T
 # element-contracts.gon:32:…: error GN002: fixed-array literal leaves non-nil element index 1 at its zero value
 # element-contracts.gon:49:…: error GN003: non-nil modifier ! is not valid on a channel element type; …
-# exit 1  (11 errors: 5×GN001, 3×GN002, 3×GN003)
+# element-contracts.gon:56:…: error GN001: cannot assign nil to non-nil element of ok
+# exit 1  (14 errors: 8×GN001, 3×GN002, 3×GN003)
 ```
 
 Shows:
@@ -39,10 +41,11 @@ Shows:
 - **E11 / O1 / O4** — a malformed element `!` is **GN003**: on a channel
   element (`chan !*T` — no construction site), on a map key (`map[!*T]int` —
   key contracts are not in v1), or on a non-nilable element kind (`[]!int`).
-- **Non-goals** — after `ok := []!*T{mk()}`, both `ok[0] = nil` and
-  `ok = append(ok, nil)` produce **no diagnostic**; `range` yields an
-  ordinary `*T`. Element contracts do not descend through indirection or
-  survive past the construction expression.
+- **Element writes (v1.28)** — after `ok := []!*T{mk()}`, both `ok[0] = nil`
+  and `ok = append(ok, nil)` are **GN001** (until v1.27 they produced no
+  diagnostic). `range` still yields an ordinary `*T`, and a write through a
+  name whose type drops the contract (`var u []*T = ok; u[0] = nil`) is still
+  not checked. Element contracts do not descend through indirection.
 
 `NewHandlers() ![]!*T` shows both contracts satisfied at once — the slice is
 non-nil *and* every element is non-nil.
@@ -52,6 +55,7 @@ non-nil *and* every element is non-nil.
 only the outermost `!`. Channel-element and map-key `!` remain a load error.
 No `.gna` schema bump — still schema **1**.
 
-Spec: [rfc-element-contract-construction.md](https://github.com/daniel-juvito/gon/blob/v1.7.0/docs/rfc-element-contract-construction.md)
+Spec: [rfc-element-contract-construction.md](https://github.com/daniel-juvito/gon/blob/v1.7.0/docs/rfc-element-contract-construction.md),
+amended by [rfc-element-writes.md](https://github.com/daniel-juvito/gon/blob/v1.28.0/docs/rfc-element-writes.md) (v1.28).
 
 Requires Gon **v1.7.0+**.

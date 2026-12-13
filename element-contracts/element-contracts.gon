@@ -51,10 +51,10 @@ func main() {
 	var ints []!int      // GN003 — int is not a nilable kind
 	_, _, _ = ch, keys, ints
 
-	// --- Non-goals: lifetime is not tracked past the construction site ---
+	// --- Element writes (v1.28): a later write into the container is checked ---
 	ok := []!*T{mk()}
-	ok[0] = nil          // no diagnostic — later mutation is ordinary Go
-	ok = append(ok, nil) // no diagnostic
+	ok[0] = nil          // GN001 — a write into an element of []!*T
+	ok = append(ok, nil) // GN001 — each appended element is checked
 	for _, p := range ok {
 		_ = p // p is an ordinary *T
 	}
