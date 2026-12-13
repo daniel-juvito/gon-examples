@@ -32,7 +32,7 @@ func run(q *Queue, w Worker, p Pusher, s *Stack) {
 	}
 
 	push := q.Push
-	push(nil) // not tracked: a method value carries no contract
+	push(nil) // GN001: since v1.29 a method value carries the method's contract
 }
 
 func main() {}
