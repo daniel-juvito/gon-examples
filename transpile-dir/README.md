@@ -35,17 +35,18 @@ gon build ./cmd/app          # transpile, then go build ./cmd/app
 - **A package is transpiled as a whole.** `price.gon` alone fails (it uses
   `Item` from `item.gon`); the directory form checks both files together.
 - **Dependency order.** `./...` transpiles `shop` before `cmd/app`, which imports
-  it, so a fresh tree with **no `.go` at all** works: `cmd/app` is checked
-  against the `.go` of `shop` that was just written.
+  it, so a fresh tree with **no `.go` at all** works.
 - **All or nothing per package.** If a package has a contract error or a Go type
   error, nothing is written for it (an existing `.go` stays as it was); other
   packages are still checked and the passing ones are written; the exit code is 1.
 - **`gon build <dir> [go flags]`** is `transpile` then `go build <dir>`; nothing
-  is forced (no `-o`).
+  is forced (no `-o`). Since **v1.31** it also transpiles the packages of the
+  module that `<dir>` imports, so `gon build ./cmd/app` works on a fresh tree
+  without a `gon transpile ./...` first.
 - The `.go` files are generated output and are not committed in this
   repository (`.gitignore`).
 
-A fresh tree has no `.go`, so `gon check ./...` before the first `transpile`
-cannot import `shop` (`invalid package name`): checking a package that imports
-another module-local package reads that package's **Go** source. Run
-`gon transpile ./...` first, then `gon check ./...` is `ok`.
+Since **v1.31** `gon check ./...` is `ok` on a fresh tree too: an import of the
+same module is type-checked from its `.gon`, with no `.go` on disk. Up to v1.30
+it could not import `shop` (`invalid package name`) until `gon transpile ./...`
+had run.

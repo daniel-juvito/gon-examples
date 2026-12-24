@@ -15,7 +15,6 @@ source-contracts/
 
 ```bash
 cd source-contracts
-gon transpile ./lib   # lib's .go is needed to type-check its importer
 gon check ./app
 # app/main.gon:6:2:  warning GW005: .gna for gonexample.local/sourcecontracts/lib is ignored: the package has .gon sources, which are authoritative
 # app/main.gon:11:5: warning GW001: s is non-nil; comparison with nil is always false
@@ -41,6 +40,7 @@ only).
 - **Only your module.** A dependency outside the main module keeps its `.gna`,
   even if it ships `.gon` files.
 
-`lib` has to be transpiled first: checking `app` type-checks it against `lib`'s
-Go form (as in [`transpile-dir/`](../transpile-dir/)). Without `lib/store.go`,
-`gon check ./app` stops with `could not import …/lib`.
+Since **v1.31** `lib` does not have to be transpiled first: `app` is type-checked
+against `lib`'s current `.gon`, whether `lib/store.go` exists or not. Up to v1.30,
+run `gon transpile ./lib` before the check, or it stops with
+`could not import …/lib`.

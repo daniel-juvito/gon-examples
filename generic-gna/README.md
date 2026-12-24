@@ -57,8 +57,8 @@ Gon v1.8.1 reports only the inferred `GW001` on the same file and exits 0.
   nilable constraint (`~*E`, `~[]E`, `~map[K]V`).
 - A `!` inside a type argument of a `.gna` string (`"Box[!*T]"`) is a load
   error: a type argument carries no contract.
-- Contracts on source-declared **methods** are not tracked for any receiver;
-  only `.gna` carries method contracts.
+- Contracts on source-declared **methods**: tracked since v1.11, see
+  [`method-contracts/`](../method-contracts/).
 
 Spec: [rfc-generic-gna.md](https://github.com/daniel-juvito/gon/blob/v1.9.0/docs/rfc-generic-gna.md)
 

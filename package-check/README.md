@@ -55,6 +55,7 @@ gon check --json billing # one Diagnostic Protocol v1 document for the whole pac
   the type error goes to stderr and the document holds only Protocol v1
   diagnostics.
 
-Contracts of **imported** packages still come from `.gna` (see
-`ecosystem-contracts/` and `generic-gna/`); reading another package's `.gon`
-sources is not part of v1.10.
+Contracts of **imported** packages come from `.gna` for dependencies (see
+`ecosystem-contracts/` and `generic-gna/`) and, since v1.14, from the `.gon`
+sources of packages in the same module (see
+[`source-contracts/`](../source-contracts/)).

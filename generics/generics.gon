@@ -18,7 +18,7 @@ type Registry[K comparable, V any] struct {
 
 // A result contract resolves through explicit and inferred calls (G5).
 func NN[X any]() !*X { return new(X) }
-func Must[V any](p *V) !*V { return p }
+func Must[V any](p *V) !*V { return p } // GN001 since v1.22: p is an ordinary *V
 
 // `!P` is valid because P's constraint restricts it to pointer types (G2).
 func Use[P ~*Handler](p !P) P { return p }

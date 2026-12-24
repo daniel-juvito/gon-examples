@@ -19,9 +19,11 @@ Shows:
 Not shown (still deferred):
 
 - External / `SelectorExpr` unkeyed mapping (**M4 firewall** — keyed + `.gna` only)
-- Type coverage, generics, flow-sensitive nilability
+- Flow-sensitive nilability
 
-Interface `!I` semantics landed in v1.4 — see
-[`interface-contracts/`](../interface-contracts/).
+Landed later: interface `!I` semantics in v1.4
+([`interface-contracts/`](../interface-contracts/)), type coverage in v1.6
+([`type-coverage/`](../type-coverage/)) and generics in v1.8
+([`generics/`](../generics/)).
 
 Requires Gon **v1.3.0+**.

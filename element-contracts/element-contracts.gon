@@ -2,7 +2,7 @@
 // (`[]!*T`, `[N]!*T`, `map[K]!*V`, `[]!I`) is a *construction-time*
 // obligation. Every explicitly written element of a composite literal —
 // and every zero-filled index of a fixed array — must be non-nil at the
-// construction site. It is not a lifetime invariant of the container.
+// construction site. Since v1.28 later writes into the container count too.
 package main
 
 type T struct{}
@@ -21,7 +21,7 @@ func main() {
 	_ = []!*T{mk(), nil}         // GN001 — element 2 is the nil literal
 	_ = map[string]!*T{"a": nil} // GN001 — map value
 
-	// ...an ordinary expression is accepted even if it may be nil (C4):
+	// ...an ordinary expression that may be nil needs an explicit claim:
 	_ = []!*T{mk(), maybe()} // GN001 since v1.22 — maybe() is an ordinary value; (!*T)(maybe()) is the claim
 
 	// non-nil is not non-empty — an empty element literal is fine:
