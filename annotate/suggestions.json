@@ -1,0 +1,6 @@
+[
+  {"file": "internal/store/store.go", "position": "result 1 of New", "evidence": "returns a composite literal"},
+  {"file": "internal/store/store.go", "position": "parameter it of Store.Put", "evidence": "it.Name is read without a nil check"},
+  {"file": "internal/store/store.go", "position": "result 1 of First", "evidence": "the item was just stored"},
+  {"file": "internal/store/store.go", "position": "parameter it of Label", "evidence": "the only caller passes a literal"}
+]

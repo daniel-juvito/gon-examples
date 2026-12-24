@@ -1,0 +1,13 @@
+schema: 1
+package: gonexample.local/scan/cache
+description: "Contracts for the plain Go cache package"
+
+functions:
+  New:
+    results:
+      - "!*Cache"
+
+methods:
+  Cache.Put:
+    params:
+      - "!*Item"

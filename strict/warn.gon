@@ -1,0 +1,17 @@
+// strict: the only finding is a warning, so `gon check` exits 0 and
+// `gon check --strict` (v1.32) exits 1. The output is the same.
+package main
+
+import "fmt"
+
+type Config struct{ Name string }
+
+func load() !*Config { return &Config{Name: "gon"} }
+
+func main() {
+	cfg := load()
+	if cfg == nil { // GW001: load never returns nil, so this branch is dead
+		return
+	}
+	fmt.Println(cfg.Name)
+}
