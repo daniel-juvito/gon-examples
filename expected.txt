@@ -3,6 +3,8 @@
 #
 #   directory | operands | exit code | diagnostic codes with counts
 #
+# Operands that start with `scan` run `gon scan` instead of `gon check`.
+#
 # The counts are of GN001/GN002/GN003/GW001... in the output (positions are not
 # compared: they change whenever an example is edited). An empty last field
 # means no diagnostics. Keep each example's README in step with this file.
@@ -26,3 +28,8 @@ method-contracts    | methods.gon              | 1 | GN001=5 GW001=1
 package-check       | billing                  | 1 | GN001=2 GN002=1 GW001=1
 package-check       | ./...                    | 1 | GN001=2 GN002=1 GW001=1
 package-check       | ledger                   | 0 |
+strict              | warn.gon                 | 0 | GW001=1
+strict              | --strict warn.gon        | 1 | GW001=1
+scan                | scan ./...               | 1 | GN001=1 GW001=2 GW002=1
+scan                | scan --strict ./cache    | 0 |
+annotate            | scan ./...               | 0 |

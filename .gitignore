@@ -4,6 +4,12 @@
 !ecosystem-contracts/store/store.go
 !generic-gna/cache/cache.go
 !package-check/billing/format.go
+!scan/app/*.go
+!scan/cache/cache.go
+!annotate/cmd/app/main.go
+!annotate/internal/store/store.go
+# written by `gon annotate --write`
+/annotate/**/*.gon
 /hello/hello
 /reject-nil/reject
 /struct-fields/fields
@@ -12,3 +18,4 @@
 /type-coverage/type-coverage
 /element-contracts/element-contracts
 /transpile-dir/app
+/strict/warn

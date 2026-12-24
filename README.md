@@ -35,6 +35,9 @@ go install github.com/daniel-juvito/gon/cmd/gon@v1.33.0
 | [`transpile-dir/`](transpile-dir/) | **v1.12** | `gon transpile` / `gon build` accept a directory or `./...`: the package is checked as a whole and `.go` is written only if it passes; packages are done after the ones they import, so a tree with no `.go` works; a file alone cannot be transpiled when it uses a sibling |
 | [`return-contracts/`](return-contracts/) | **v1.13** | the operands of a `return` are checked like any other expression (`return Job{Task: nil}`, `return Run(nil)`, `return t == nil`), and a function literal is checked as a function (its own parameters shadow outer ones, its `return` answers to its own `!` result) |
 | [`source-contracts/`](source-contracts/) | **v1.14** | an importer sees the `!` contracts written in another package's `.gon` sources of the same module (no `.gna` to write): GW001 / GN001 / GN002 across the package boundary; a stale `.gna` for that package is ignored (GW005) |
+| [`scan/`](scan/) | **v1.31** | `gon scan` checks existing `.go` files without converting them or writing anything: contracts from `.gna`, `*_test.go` and generated files skipped |
+| [`strict/`](strict/) | **v1.32** | `--strict` for `check`, `vet` and `scan`: a run with only warnings exits 1; the output is the same |
+| [`annotate/`](annotate/) | **v1.33** | `gon annotate` writes the `!` it can prove in plain Go; `--suggestions` puts a model's or a person's list through the same gate (proven / claim / rejected / contradicted) |
 
 ## Quick start
 
@@ -74,12 +77,15 @@ gon check return-contracts/returns.gon  # v1.13: 3×GN001 + GN002 + GW001 in ret
 (cd transpile-dir && gon build ./cmd/app && ./app)  # v1.12: total: 15
 (cd package-check && gon check billing)  # package mode: cross-file GN001 ×2 + GN002 + GW001, exit 1
 (cd package-check && gon check ./...)    # same; ledger/ is clean
+gon check --strict strict/warn.gon       # v1.32: GW001 alone, exit 1 (exit 0 without --strict)
+(cd scan && gon scan ./...)              # v1.31: plain .go: GN001 + 2×GW001 + GW002, exit 1
+(cd annotate && gon annotate ./...)      # v1.33: preview: 4 proven, 1 claim, 1 contradicted, exit 0
 gon fmt cli/demo.gon && gon check cli/demo.gon  # fmt preserves !; ok
 ```
 
 ## CI
 
-`scripts/check-examples.sh` runs `gon check` on every example listed in
+`scripts/check-examples.sh` runs `gon check` (or `gon scan`) on every example listed in
 [`expected.txt`](expected.txt) and compares the exit code and the count of each
 diagnostic code (positions are not compared). The workflow installs the pinned
 `gon` version (`GON_VERSION` in `.github/workflows/ci.yml`) and runs it on every
@@ -88,6 +94,7 @@ in `expected.txt`; when you bump `GON_VERSION`, re-check both.
 
 ```bash
 scripts/check-examples.sh          # uses `gon` from PATH
+scripts/check-annotate.sh          # gon annotate, on a temporary copy
 ```
 
 ## Docs

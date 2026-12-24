@@ -34,6 +34,9 @@ jobs:
       - name: Check the examples against expected.txt
         run: scripts/check-examples.sh
 
+      - name: Check the annotate example
+        run: scripts/check-annotate.sh
+
       - name: Transpile and build the transpile-dir example
         # `.go` files are generated and not committed, so this starts from a tree
         # with none: dependency order matters, and a file alone does not transpile.
