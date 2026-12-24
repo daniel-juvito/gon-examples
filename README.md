@@ -65,13 +65,13 @@ gon check construction/construction.gon  # GN002 (new/unkeyed/nested), exit 1
 gon check interface-contracts/interface.gon  # GN001 ×6 + GW001, exit 1
 (cd ecosystem-contracts && gon check demo.gon) # GN002/GN001 + GW001, exit 1
 gon check type-coverage/type-coverage.gon  # GN002/GN001/GN003 + GW001, exit 1
-gon check element-contracts/element-contracts.gon  # 5×GN001 + 3×GN002 + 3×GN003, exit 1
+gon check element-contracts/element-contracts.gon  # 8×GN001 + 3×GN002 + 3×GN003, exit 1
 gon check generics/generics.gon  # GN003/GN002/GN001 + GW001, exit 1
 (cd generic-gna && gon check demo.gon)  # GN001/GN002/GN003 + GW001, exit 1
 gon check method-contracts/methods.gon  # v1.11, v1.29: 5×GN001 + GW001 on method calls, exit 1
-(cd source-contracts && gon transpile ./lib && gon check ./app)  # v1.14: GW005 + GW001 + GN001 + GN002, exit 1
+(cd source-contracts && gon check ./app)  # v1.14: GW005 + GW001 + GN001 + GN002, exit 1
 gon check return-contracts/returns.gon  # v1.13: 3×GN001 + GN002 + GW001 in return operands, exit 1
-(cd transpile-dir && gon transpile ./... && gon build ./cmd/app && ./app)  # v1.12: total: 15
+(cd transpile-dir && gon build ./cmd/app && ./app)  # v1.12: total: 15
 (cd package-check && gon check billing)  # package mode: cross-file GN001 ×2 + GN002 + GW001, exit 1
 (cd package-check && gon check ./...)    # same; ledger/ is clean
 gon fmt cli/demo.gon && gon check cli/demo.gon  # fmt preserves !; ok

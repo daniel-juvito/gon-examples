@@ -36,7 +36,7 @@ func main() {
 
 	// --- Mutation (GN001) ---
 	cfg.Client = nil // GN001: explicit nil into ! field
-	// ordinary values remain accepted (conservative); not shown
+	// an ordinary *Client value here is GN001 too since v1.22; not shown
 
 	// --- Selector as non-nil source (GW001) ---
 	ok := Config{Client: c}

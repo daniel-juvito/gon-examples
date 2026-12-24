@@ -43,9 +43,10 @@ Shows:
   key contracts are not in v1), or on a non-nilable element kind (`[]!int`).
 - **Element writes (v1.28)** — after `ok := []!*T{mk()}`, both `ok[0] = nil`
   and `ok = append(ok, nil)` are **GN001** (until v1.27 they produced no
-  diagnostic). `range` still yields an ordinary `*T`, and a write through a
-  name whose type drops the contract (`var u []*T = ok; u[0] = nil`) is still
-  not checked. Element contracts do not descend through indirection.
+  diagnostic). `range` still yields an ordinary `*T`. Moving the
+  container to a name whose type drops the contract (`var u []*T = ok`) is
+  **GN001** since **v1.30**; `[]*T(ok)` drops it on purpose. Element contracts
+  do not descend through indirection.
 
 `NewHandlers() ![]!*T` shows both contracts satisfied at once — the slice is
 non-nil *and* every element is non-nil.
@@ -56,6 +57,7 @@ only the outermost `!`. Channel-element and map-key `!` remain a load error.
 No `.gna` schema bump — still schema **1**.
 
 Spec: [rfc-element-contract-construction.md](https://github.com/daniel-juvito/gon/blob/v1.7.0/docs/rfc-element-contract-construction.md),
-amended by [rfc-element-writes.md](https://github.com/daniel-juvito/gon/blob/v1.28.0/docs/rfc-element-writes.md) (v1.28).
+amended by [rfc-element-writes.md](https://github.com/daniel-juvito/gon/blob/v1.28.0/docs/rfc-element-writes.md) (v1.28)
+and [rfc-container-aliases.md](https://github.com/daniel-juvito/gon/blob/v1.30.0/docs/rfc-container-aliases.md) (v1.30).
 
 Requires Gon **v1.7.0+**.

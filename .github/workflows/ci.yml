@@ -31,18 +31,12 @@ jobs:
       - name: gon version
         run: gon version
 
-      - name: Transpile the packages that examples import
-        # source-contracts/app is type-checked against lib's Go form, which is
-        # generated (not committed).
-        working-directory: source-contracts
-        run: gon transpile ./lib
-
       - name: Check the examples against expected.txt
         run: scripts/check-examples.sh
 
       - name: Transpile and build the transpile-dir example
         # `.go` files are generated and not committed, so this starts from a tree
-        # with none: dependency order matters, and a file alone does not check.
+        # with none: dependency order matters, and a file alone does not transpile.
         working-directory: transpile-dir
         run: |
           ! gon transpile shop/price.gon 2>/dev/null
