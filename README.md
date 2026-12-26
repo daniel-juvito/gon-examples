@@ -120,3 +120,7 @@ scripts/check-annotate.sh          # gon annotate, on a temporary copy
 - [Element-contract construction (v1.7)](https://github.com/daniel-juvito/gon/blob/v1.9.0/docs/rfc-element-contract-construction.md)
 - [Generic semantics (v1.8)](https://github.com/daniel-juvito/gon/blob/v1.9.0/docs/rfc-generic-semantics.md)
 - [Generic `.gna` (v1.9)](https://github.com/daniel-juvito/gon/blob/v1.9.0/docs/rfc-generic-gna.md)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
